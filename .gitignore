@@ -1,0 +1,120 @@
+# hemovan-dispatch .gitignore
+# started from the python template and then just kept adding stuff — Reuben, 2024-11-02
+# if you're reading this because something got committed that shouldn't have, I'm sorry
+
+# === python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# the six cursed folders. you know who you are
+dispatch/__pycache__/
+core/__pycache__/
+api/__pycache__/
+scheduler/__pycache__/
+models/__pycache__/
+utils/__pycache__/
+
+*.so
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdks/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# === secrets / env — por favor no toques esto ===
+.env
+.env.*
+!.env.example
+*.secret
+secrets.yaml
+secrets.yml
+config/local.py
+config/prod.py
+# Fatima said she'd set up vault "next sprint" — that was four sprints ago
+credentials.json
+service_account.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# === databases — we do NOT commit the sqlite dev db again (see incident 2024-08-19) ===
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+/data/local/
+/data/dev/
+
+# === logs ===
+*.log
+logs/
+log/
+dispatch.log.*
+# keep the format but not the files
+!logs/.gitkeep
+
+# === IDE junk ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# Benedikt keeps committing his .vscode/settings.json, this is for him
+.vscode/settings.json
+.vscode/launch.json
+
+# === testing ===
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.hypothesis/
+nosetests.xml
+test-results/
+
+# === js/node (the dispatch dashboard, yes we have a frontend, don't ask) ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+.next/
+.nuxt/
+
+# === misc ===
+*.bak
+*.tmp
+*.orig
+tmp/
+.cache/
+.mypy_cache/
+.ruff_cache/
+# TODO: ask Dmitri about the celery beat schedule file, not sure if this should be tracked
+celerybeat-schedule
+celerybeat.pid
+
+# === docker local overrides ===
+docker-compose.override.yml
+# не коммитить локальные оверрайды
+.docker-local/
